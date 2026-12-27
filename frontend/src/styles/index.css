@@ -1,0 +1,117 @@
+@import '@fontsource-variable/hanken-grotesk';
+@import 'tailwindcss';
+
+/* Design tokens. Components use only these names, so both themes stay in step. */
+:root {
+  --bg: #0d1020;
+  --surface: #14192c;
+  --raised: #1c2239;
+  --line: #29304c;
+  --line-strong: #606a94;
+  --ink: #e9ebf6;
+  --ink-2: #a7aecb;
+  --ink-3: #868fb2;
+  --brand: #625eea;
+  --brand-hover: #7470f2;
+  --brand-ink: #a8a5ff;
+  --brand-soft: #232650;
+  --good: #55d0a3;
+  --good-soft: #14352f;
+  --warn: #f0bd5b;
+  --warn-soft: #3a2f17;
+  --bad: #ff8b8b;
+  --bad-soft: #42202b;
+  --bad-solid: #c93a4b;
+  --info: #7cb8ff;
+  --info-soft: #17304f;
+  --shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  /* Chart series. Checked for contrast and colour blindness on each surface. */
+  --series-1: #7a76f5;
+  --series-2: #c98500;
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --raised: #eef0f8;
+  --line: #dfe3ef;
+  --line-strong: #858cab;
+  --ink: #161a2e;
+  --ink-2: #4c5372;
+  --ink-3: #646b8a;
+  --brand: #514de0;
+  --brand-hover: #413dc9;
+  --brand-ink: #4540cf;
+  --brand-soft: #e9e8fd;
+  --good: #0b7551;
+  --good-soft: #dcf4ea;
+  --warn: #8a5a00;
+  --warn-soft: #fbeecd;
+  --bad: #b92b3c;
+  --bad-soft: #fce5e7;
+  --bad-solid: #c22f41;
+  --info: #1d5fae;
+  --info-soft: #e0edfc;
+  --shadow: 0 16px 40px -16px rgb(30 35 80 / 0.28);
+  --series-1: #514de0;
+  --series-2: #c77700;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-solid: var(--bad-solid);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --shadow-pop: var(--shadow);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans text-[15px] leading-relaxed antialiased;
+  }
+  h1, h2, h3 {
+    @apply leading-tight font-semibold tracking-tight text-balance;
+  }
+  :focus-visible {
+    @apply outline-brand-ink outline-2 outline-offset-2;
+  }
+  button:not(:disabled), select:not(:disabled), [role='tab'] {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(6 8 18 / 0.65);
+  }
+  * {
+    scrollbar-color: var(--line) transparent;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,7723 @@
+openapi: 3.0.3
+info:
+  title: SkillSwap API
+  version: 1.0.0
+  description: Learn Together. Build Together. Get Discovered.
+paths:
+  /api/health/:
+    get:
+      operationId: api_health_retrieve
+      description: Used by the load balancer. Fails when PostgreSQL or Redis is unreachable.
+      tags:
+      - api
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/achievements/:
+    get:
+      operationId: admin_achievements_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminAchievementList'
+          description: ''
+  /api/v1/admin/achievements/{id}/decide/:
+    post:
+      operationId: admin_achievements_decide_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminAchievement'
+          description: ''
+  /api/v1/admin/audit-log/:
+    get:
+      operationId: admin_audit_log_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditLogList'
+          description: ''
+  /api/v1/admin/companies/:
+    get:
+      operationId: admin_companies_list
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCompanyList'
+          description: ''
+    post:
+      operationId: admin_companies_create
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Company'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Company'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Company'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+          description: ''
+  /api/v1/admin/companies/{id}/:
+    get:
+      operationId: admin_companies_retrieve
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this company.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+          description: ''
+    patch:
+      operationId: admin_companies_partial_update
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this company.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCompany'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCompany'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCompany'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Company'
+          description: ''
+    delete:
+      operationId: admin_companies_destroy
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this company.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/dashboard/:
+    get:
+      operationId: admin_dashboard_retrieve
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/institutions/:
+    get:
+      operationId: admin_institutions_list
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminInstitutionList'
+          description: ''
+    post:
+      operationId: admin_institutions_create
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminInstitution'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminInstitution'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminInstitution'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInstitution'
+          description: ''
+  /api/v1/admin/institutions/{id}/:
+    get:
+      operationId: admin_institutions_retrieve
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this institution.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInstitution'
+          description: ''
+    patch:
+      operationId: admin_institutions_partial_update
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this institution.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminInstitution'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminInstitution'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminInstitution'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInstitution'
+          description: ''
+    delete:
+      operationId: admin_institutions_destroy
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this institution.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/metrics/:
+    get:
+      operationId: admin_metrics_retrieve
+      description: Monthly product metrics for the last 12 months.
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/admin/opportunities/:
+    get:
+      operationId: admin_opportunities_list
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOpportunityList'
+          description: ''
+    post:
+      operationId: admin_opportunities_create
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Opportunity'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+  /api/v1/admin/opportunities/{id}/:
+    get:
+      operationId: admin_opportunities_retrieve
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this opportunity.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+    patch:
+      operationId: admin_opportunities_partial_update
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this opportunity.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedOpportunity'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedOpportunity'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedOpportunity'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Opportunity'
+          description: ''
+    delete:
+      operationId: admin_opportunities_destroy
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this opportunity.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/reports/:
+    get:
+      operationId: admin_reports_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - ACTIONED
+          - DISMISSED
+          - OPEN
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReportList'
+          description: ''
+  /api/v1/admin/reports/{id}/resolve/:
+    post:
+      operationId: admin_reports_resolve_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Resolve'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Resolve'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Resolve'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          description: ''
+  /api/v1/admin/settings/:
+    get:
+      operationId: admin_settings_retrieve
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlatformSettings'
+          description: ''
+    patch:
+      operationId: admin_settings_partial_update
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPlatformSettings'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPlatformSettings'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPlatformSettings'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlatformSettings'
+          description: ''
+  /api/v1/admin/skills/:
+    get:
+      operationId: admin_skills_list
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminSkillList'
+          description: ''
+    post:
+      operationId: admin_skills_create
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSkill'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdminSkill'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdminSkill'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSkill'
+          description: ''
+  /api/v1/admin/skills/{id}/:
+    get:
+      operationId: admin_skills_retrieve
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this skill.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSkill'
+          description: ''
+    patch:
+      operationId: admin_skills_partial_update
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this skill.
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSkill'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSkill'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAdminSkill'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSkill'
+          description: ''
+    delete:
+      operationId: admin_skills_destroy
+      description: Create, edit and delete directory entries. Every change is written
+        to the audit log.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this skill.
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/admin/suspicious/:
+    get:
+      operationId: admin_suspicious_list
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Suspicious'
+          description: ''
+  /api/v1/admin/users/:
+    get:
+      operationId: admin_users_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: role
+        schema:
+          type: string
+          enum:
+          - COLLEGE_ADMIN
+          - COMPANY
+          - PLATFORM_ADMIN
+          - STUDENT
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - active
+          - suspended
+          - unverified
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminUserList'
+          description: ''
+  /api/v1/admin/users/{id}/:
+    patch:
+      operationId: admin_users_partial_update
+      description: Suspend or restore an account.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserStatus'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserStatus'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserStatus'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminPerson'
+          description: ''
+  /api/v1/admin/verifications/:
+    get:
+      operationId: admin_verifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - APPROVED
+          - PENDING
+          - REJECTED
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminVerificationList'
+          description: ''
+  /api/v1/admin/verifications/{id}/decide/:
+    post:
+      operationId: admin_verifications_decide_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Decision'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminVerification'
+          description: ''
+  /api/v1/admin/verifications/{id}/document/:
+    get:
+      operationId: admin_verifications_document_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - admin
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+          description: ''
+  /api/v1/assessments/{skill_id}/:
+    post:
+      operationId: assessments_create
+      description: Start an attempt, or continue the one in progress.
+      parameters:
+      - in: path
+        name: skill_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assessment'
+          description: ''
+    put:
+      operationId: assessments_update
+      description: Submit answers for grading.
+      parameters:
+      - in: path
+        name: skill_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - assessments
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentSubmit'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssessmentSubmit'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssessmentSubmit'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentResult'
+          description: ''
+  /api/v1/auth/account/delete/:
+    post:
+      operationId: auth_account_delete_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Password'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Password'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Password'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/blocks/:
+    get:
+      operationId: auth_blocks_list
+      tags:
+      - auth
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Person'
+          description: ''
+    post:
+      operationId: auth_blocks_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserId'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserId'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserId'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/blocks/{user_id}/:
+    delete:
+      operationId: auth_blocks_destroy
+      parameters:
+      - in: path
+        name: user_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - auth
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/csrf/:
+    get:
+      operationId: auth_csrf_retrieve
+      tags:
+      - auth
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: DRF checks CSRF only for logged-in users. Login and registration
+        need it too.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: auth_logout_create
+      tags:
+      - auth
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/me/:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /api/v1/auth/password/change/:
+    post:
+      operationId: auth_password_change_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/password/forgot/:
+    post:
+      operationId: auth_password_forgot_create
+      description: DRF checks CSRF only for logged-in users. Login and registration
+        need it too.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Email'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Email'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Email'
+        required: true
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/password/reset/:
+    post:
+      operationId: auth_password_reset_create
+      description: DRF checks CSRF only for logged-in users. Login and registration
+        need it too.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResetPassword'
+        required: true
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: DRF checks CSRF only for logged-in users. Login and registration
+        need it too.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /api/v1/auth/verify-email/:
+    post:
+      operationId: auth_verify_email_create
+      description: DRF checks CSRF only for logged-in users. Login and registration
+        need it too.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Token'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Token'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Token'
+        required: true
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/verify-email/resend/:
+    post:
+      operationId: auth_verify_email_resend_create
+      tags:
+      - auth
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/connections/:
+    get:
+      operationId: connections_list
+      description: People the user can chat and schedule with.
+      tags:
+      - connections
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Person'
+          description: ''
+  /api/v1/conversations/:
+    get:
+      operationId: conversations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - conversations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedConversationList'
+          description: ''
+    post:
+      operationId: conversations_create
+      description: Open the conversation with a person, creating it if needed.
+      tags:
+      - conversations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenConversation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OpenConversation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OpenConversation'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+          description: ''
+  /api/v1/conversations/{id}/:
+    get:
+      operationId: conversations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conversation'
+          description: ''
+  /api/v1/conversations/{id}/messages/:
+    get:
+      operationId: conversations_messages_list
+      parameters:
+      - in: query
+        name: cursor
+        schema:
+          type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMessageList'
+          description: ''
+    post:
+      operationId: conversations_messages_create
+      parameters:
+      - in: query
+        name: cursor
+        schema:
+          type: string
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MessageCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MessageCreate'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+          description: ''
+  /api/v1/conversations/{id}/read/:
+    post:
+      operationId: conversations_read_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - conversations
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/conversations/unread-count/:
+    get:
+      operationId: conversations_unread_count_retrieve
+      tags:
+      - conversations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadMessages'
+          description: ''
+  /api/v1/departments/:
+    get:
+      operationId: departments_list
+      tags:
+      - departments
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Department'
+          description: ''
+  /api/v1/institutions/:
+    get:
+      operationId: institutions_list
+      description: Active colleges. Use ?q= to search by name or city.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - institutions
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedInstitutionList'
+          description: ''
+  /api/v1/interests/:
+    get:
+      operationId: interests_list
+      tags:
+      - interests
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Interest'
+          description: ''
+  /api/v1/matches/learning/:
+    get:
+      operationId: matches_learning_list
+      description: Students who can teach you something you want to learn, best match
+        first.
+      parameters:
+      - in: query
+        name: college
+        schema:
+          type: string
+        description: Institution id
+      - in: query
+        name: department
+        schema:
+          type: string
+        description: Department id
+      - in: query
+        name: level
+        schema:
+          type: string
+        description: Minimum level of the offered skill, 1 to 4
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Search in name, bio and skills
+      - in: query
+        name: reciprocal
+        schema:
+          type: string
+          enum:
+          - 'true'
+      - in: query
+        name: skill
+        schema:
+          type: string
+        description: Skill id the student offers
+      - in: query
+        name: wants
+        schema:
+          type: string
+        description: Skill id the student wants to learn
+      tags:
+      - matches
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStudentCardList'
+          description: ''
+  /api/v1/matches/opportunities/:
+    get:
+      operationId: matches_opportunities_list
+      description: Projects, internships and challenges that need a skill you offer.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - matches
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOpportunityMatchList'
+          description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - notifications
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/notifications/{id}/read/:
+    post:
+      operationId: notifications_read_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - notifications
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+          description: ''
+  /api/v1/notifications/read-all/:
+    post:
+      operationId: notifications_read_all_create
+      tags:
+      - notifications
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+          description: ''
+  /api/v1/notifications/unread-count/:
+    get:
+      operationId: notifications_unread_count_retrieve
+      tags:
+      - notifications
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+          description: ''
+  /api/v1/opportunities/:
+    get:
+      operationId: opportunities_list
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: string
+          enum:
+          - CHALLENGE
+          - INTERNSHIP
+          - PROJECT
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - opportunities
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOpportunityList'
+          description: ''
+  /api/v1/portfolio/:
+    get:
+      operationId: portfolio_retrieve
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioSettings'
+          description: ''
+    patch:
+      operationId: portfolio_partial_update
+      tags:
+      - portfolio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPortfolioSettings'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPortfolioSettings'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPortfolioSettings'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortfolioSettings'
+          description: ''
+  /api/v1/portfolio/achievements/:
+    get:
+      operationId: portfolio_achievements_list
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Achievement'
+          description: ''
+    post:
+      operationId: portfolio_achievements_create
+      tags:
+      - portfolio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Achievement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Achievement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Achievement'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Achievement'
+          description: ''
+  /api/v1/portfolio/achievements/{id}/:
+    get:
+      operationId: portfolio_achievements_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this achievement.
+        required: true
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Achievement'
+          description: ''
+    patch:
+      operationId: portfolio_achievements_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this achievement.
+        required: true
+      tags:
+      - portfolio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedAchievement'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedAchievement'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedAchievement'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Achievement'
+          description: ''
+    delete:
+      operationId: portfolio_achievements_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this achievement.
+        required: true
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/portfolio/achievements/{id}/request-review/:
+    post:
+      operationId: portfolio_achievements_request_review_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this achievement.
+        required: true
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Achievement'
+          description: ''
+  /api/v1/portfolio/repositories/:
+    get:
+      operationId: portfolio_repositories_list
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Repository'
+          description: ''
+    post:
+      operationId: portfolio_repositories_create
+      tags:
+      - portfolio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Repository'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Repository'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Repository'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Repository'
+          description: ''
+  /api/v1/portfolio/repositories/{id}/:
+    get:
+      operationId: portfolio_repositories_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this portfolio repository.
+        required: true
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Repository'
+          description: ''
+    patch:
+      operationId: portfolio_repositories_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this portfolio repository.
+        required: true
+      tags:
+      - portfolio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRepository'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedRepository'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedRepository'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Repository'
+          description: ''
+    delete:
+      operationId: portfolio_repositories_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: A UUID string identifying this portfolio repository.
+        required: true
+      tags:
+      - portfolio
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/portfolios/{handle}/:
+    get:
+      operationId: portfolios_retrieve
+      description: A portfolio page. Who can open it depends on the owner's visibility
+        setting.
+      parameters:
+      - in: path
+        name: handle
+        schema:
+          type: string
+        required: true
+      tags:
+      - portfolios
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Portfolio'
+          description: ''
+  /api/v1/profile/:
+    get:
+      operationId: profile_retrieve
+      tags:
+      - profile
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+    patch:
+      operationId: profile_partial_update
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfile'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProfile'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProfile'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+  /api/v1/profile/availability/:
+    put:
+      operationId: profile_availability_update
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AvailabilityUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AvailabilityUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AvailabilityUpdate'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvailabilityUpdate'
+          description: ''
+  /api/v1/profile/avatar/:
+    post:
+      operationId: profile_avatar_create
+      tags:
+      - profile
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Avatar'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+          description: ''
+    delete:
+      operationId: profile_avatar_destroy
+      tags:
+      - profile
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/profile/college-email/:
+    post:
+      operationId: profile_college_email_create
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollegeEmail'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CollegeEmail'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CollegeEmail'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/profile/college-email/confirm/:
+    post:
+      operationId: profile_college_email_confirm_create
+      description: DRF checks CSRF only for logged-in users. Login and registration
+        need it too.
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Token'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Token'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Token'
+        required: true
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/profile/complete-onboarding/:
+    post:
+      operationId: profile_complete_onboarding_create
+      tags:
+      - profile
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/profile/skills/:
+    get:
+      operationId: profile_skills_list
+      tags:
+      - profile
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MySkill'
+          description: ''
+    post:
+      operationId: profile_skills_create
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudentSkillCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudentSkillCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudentSkillCreate'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MySkill'
+          description: ''
+  /api/v1/profile/skills/{id}/:
+    patch:
+      operationId: profile_skills_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentSkillUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentSkillUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedStudentSkillUpdate'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MySkill'
+          description: ''
+    delete:
+      operationId: profile_skills_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - profile
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/profile/verification/:
+    get:
+      operationId: profile_verification_list
+      tags:
+      - profile
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Verification'
+          description: ''
+    post:
+      operationId: profile_verification_create
+      tags:
+      - profile
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerificationSubmit'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Verification'
+          description: ''
+  /api/v1/project-invitations/:
+    get:
+      operationId: project_invitations_list
+      description: Invitations sent to me, my requests to join, and requests to join
+        projects I lead.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - HISTORY
+          - PENDING
+      tags:
+      - project-invitations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedInvitationList'
+          description: ''
+  /api/v1/project-invitations/{id}/accept/:
+    post:
+      operationId: project_invitations_accept_create
+      description: '`verb` is set in urls.py: accept, reject or cancel.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - project-invitations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+          description: ''
+  /api/v1/project-invitations/{id}/cancel/:
+    post:
+      operationId: project_invitations_cancel_create
+      description: '`verb` is set in urls.py: accept, reject or cancel.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - project-invitations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+          description: ''
+  /api/v1/project-invitations/{id}/reject/:
+    post:
+      operationId: project_invitations_reject_create
+      description: '`verb` is set in urls.py: accept, reject or cancel.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - project-invitations
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+          description: ''
+  /api/v1/projects/:
+    get:
+      operationId: projects_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - AI_ML
+          - DATA
+          - DESIGN
+          - HACKATHON
+          - HARDWARE
+          - MOBILE
+          - OTHER
+          - RESEARCH
+          - SOCIAL
+          - WEB
+      - in: query
+        name: mine
+        schema:
+          type: string
+          enum:
+          - 'true'
+        description: Only projects I belong to
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: skill
+        schema:
+          type: string
+        description: Skill id
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - ARCHIVED
+          - COMPLETED
+          - IN_PROGRESS
+          - RECRUITING
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProjectCardList'
+          description: ''
+    post:
+      operationId: projects_create
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - AI_ML
+          - DATA
+          - DESIGN
+          - HACKATHON
+          - HARDWARE
+          - MOBILE
+          - OTHER
+          - RESEARCH
+          - SOCIAL
+          - WEB
+      - in: query
+        name: mine
+        schema:
+          type: string
+          enum:
+          - 'true'
+        description: Only projects I belong to
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: skill
+        schema:
+          type: string
+        description: Skill id
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - ARCHIVED
+          - COMPLETED
+          - IN_PROGRESS
+          - RECRUITING
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectWrite'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectCard'
+          description: ''
+  /api/v1/projects/{id}/:
+    get:
+      operationId: projects_retrieve
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectDetail'
+          description: ''
+    patch:
+      operationId: projects_partial_update
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProjectWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProjectWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProjectWrite'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectDetail'
+          description: ''
+    delete:
+      operationId: projects_destroy
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/projects/{id}/contributions/:
+    get:
+      operationId: projects_contributions_list
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Contribution'
+          description: ''
+    post:
+      operationId: projects_contributions_create
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contribution'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Contribution'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Contribution'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contribution'
+          description: ''
+  /api/v1/projects/{id}/contributions/{contribution_id}/:
+    delete:
+      operationId: projects_contributions_destroy
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: contribution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/projects/{id}/contributions/{contribution_id}/confirm/:
+    post:
+      operationId: projects_contributions_confirm_create
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: contribution_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contribution'
+          description: ''
+  /api/v1/projects/{id}/invitations/:
+    get:
+      operationId: projects_invitations_list
+      description: Pending invitations and join requests of one project, for its lead.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Invitation'
+          description: ''
+  /api/v1/projects/{id}/invite/:
+    post:
+      operationId: projects_invite_create
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Invite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Invite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Invite'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+          description: ''
+  /api/v1/projects/{id}/join/:
+    post:
+      operationId: projects_join_create
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Join'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Join'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Join'
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+          description: ''
+  /api/v1/projects/{id}/leave/:
+    post:
+      operationId: projects_leave_create
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/projects/{id}/members/{member_id}/:
+    patch:
+      operationId: projects_members_partial_update
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: member_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMemberUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMemberUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMemberUpdate'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectDetail'
+          description: ''
+    delete:
+      operationId: projects_members_destroy
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: member_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/projects/{id}/milestones/:
+    get:
+      operationId: projects_milestones_list
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Milestone'
+          description: ''
+    post:
+      operationId: projects_milestones_create
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Milestone'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+          description: ''
+  /api/v1/projects/{id}/milestones/{milestone_id}/:
+    patch:
+      operationId: projects_milestones_partial_update
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: milestone_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedMilestone'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedMilestone'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedMilestone'
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Milestone'
+          description: ''
+    delete:
+      operationId: projects_milestones_destroy
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      - in: path
+        name: milestone_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/projects/{id}/status/:
+    post:
+      operationId: projects_status_create
+      description: Missing rows become a 404, also when a service raises DoesNotExist.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectStatus'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProjectStatus'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProjectStatus'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectDetail'
+          description: ''
+  /api/v1/projects/{id}/suggestions/:
+    get:
+      operationId: projects_suggestions_list
+      description: Up to 12 students who offer a skill the team is missing.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - projects
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StudentCard'
+          description: ''
+  /api/v1/reports/:
+    post:
+      operationId: reports_create
+      tags:
+      - reports
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          description: No response body
+  /api/v1/reputation/:
+    get:
+      operationId: reputation_retrieve
+      tags:
+      - reputation
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reputation'
+          description: ''
+  /api/v1/requests/:
+    get:
+      operationId: requests_list
+      parameters:
+      - in: query
+        name: box
+        schema:
+          type: string
+          enum:
+          - received
+          - sent
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - ACCEPTED
+          - CANCELLED
+          - HISTORY
+          - PENDING
+          - REJECTED
+      tags:
+      - requests
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRequestList'
+          description: ''
+    post:
+      operationId: requests_create
+      parameters:
+      - in: query
+        name: box
+        schema:
+          type: string
+          enum:
+          - received
+          - sent
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - ACCEPTED
+          - CANCELLED
+          - HISTORY
+          - PENDING
+          - REJECTED
+      tags:
+      - requests
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RequestCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RequestCreate'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+          description: ''
+  /api/v1/requests/{id}/accept/:
+    post:
+      operationId: requests_accept_create
+      description: '`verb` is set in urls.py: accept, reject or cancel.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - requests
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+          description: ''
+  /api/v1/requests/{id}/cancel/:
+    post:
+      operationId: requests_cancel_create
+      description: '`verb` is set in urls.py: accept, reject or cancel.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - requests
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+          description: ''
+  /api/v1/requests/{id}/reject/:
+    post:
+      operationId: requests_reject_create
+      description: '`verb` is set in urls.py: accept, reject or cancel.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - requests
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+          description: ''
+  /api/v1/reviews/:
+    get:
+      operationId: reviews_list
+      description: Feedback I received.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - reviews
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedReviewList'
+          description: ''
+    post:
+      operationId: reviews_create
+      description: Feedback I received.
+      tags:
+      - reviews
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReviewCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReviewCreate'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Review'
+          description: ''
+  /api/v1/reviews/pending/:
+    get:
+      operationId: reviews_pending_list
+      tags:
+      - reviews
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PendingReview'
+          description: ''
+  /api/v1/sessions/:
+    get:
+      operationId: sessions_list
+      parameters:
+      - in: query
+        name: from
+        schema:
+          type: string
+        description: ISO time. Sessions ending after it.
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: tab
+        schema:
+          type: string
+          enum:
+          - all
+          - completed
+          - proposals
+          - to_confirm
+          - upcoming
+      - in: query
+        name: to
+        schema:
+          type: string
+        description: ISO time. Sessions starting before it.
+      tags:
+      - sessions
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSessionList'
+          description: ''
+    post:
+      operationId: sessions_create
+      parameters:
+      - in: query
+        name: from
+        schema:
+          type: string
+        description: ISO time. Sessions ending after it.
+      - in: query
+        name: tab
+        schema:
+          type: string
+          enum:
+          - all
+          - completed
+          - proposals
+          - to_confirm
+          - upcoming
+      - in: query
+        name: to
+        schema:
+          type: string
+        description: ISO time. Sessions starting before it.
+      tags:
+      - sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SessionCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SessionCreate'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/sessions/{id}/accept/:
+    post:
+      operationId: sessions_accept_create
+      description: '`verb` is set in urls.py: accept, reject, cancel or confirm.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sessions
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/sessions/{id}/cancel/:
+    post:
+      operationId: sessions_cancel_create
+      description: '`verb` is set in urls.py: accept, reject, cancel or confirm.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sessions
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/sessions/{id}/confirm/:
+    post:
+      operationId: sessions_confirm_create
+      description: '`verb` is set in urls.py: accept, reject, cancel or confirm.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sessions
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/sessions/{id}/reject/:
+    post:
+      operationId: sessions_reject_create
+      description: '`verb` is set in urls.py: accept, reject, cancel or confirm.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sessions
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/sessions/{id}/reschedule/:
+    post:
+      operationId: sessions_reschedule_create
+      description: '`verb` is set in urls.py: accept, reject, cancel or confirm.'
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - sessions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reschedule'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reschedule'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reschedule'
+        required: true
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/settings/public/:
+    get:
+      operationId: settings_public_retrieve
+      tags:
+      - settings
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicSettings'
+          description: ''
+  /api/v1/skill-categories/:
+    get:
+      operationId: skill_categories_list
+      tags:
+      - skill-categories
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SkillCategory'
+          description: ''
+  /api/v1/skills/:
+    get:
+      operationId: skills_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+      tags:
+      - skills
+      security:
+      - sessionCookie: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSkillList'
+          description: ''
+  /api/v1/students/:
+    get:
+      operationId: students_list
+      parameters:
+      - in: query
+        name: college
+        schema:
+          type: string
+        description: Institution id
+      - in: query
+        name: department
+        schema:
+          type: string
+        description: Department id
+      - in: query
+        name: level
+        schema:
+          type: string
+        description: Minimum level of the offered skill, 1 to 4
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Search in name, bio and skills
+      - in: query
+        name: skill
+        schema:
+          type: string
+        description: Skill id the student offers
+      - in: query
+        name: sort
+        schema:
+          type: string
+          enum:
+          - active
+          - name
+          - reputation
+      - in: query
+        name: wants
+        schema:
+          type: string
+        description: Skill id the student wants to learn
+      tags:
+      - students
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStudentCardList'
+          description: ''
+  /api/v1/students/{handle}/:
+    get:
+      operationId: students_retrieve
+      parameters:
+      - in: path
+        name: handle
+        schema:
+          type: string
+        required: true
+      tags:
+      - students
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentDetail'
+          description: ''
+  /api/v1/students/sections/:
+    get:
+      operationId: students_sections_retrieve
+      tags:
+      - students
+      security:
+      - sessionCookie: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sections'
+          description: ''
+components:
+  schemas:
+    Achievement:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        issuer:
+          type: string
+          maxLength: 160
+        achieved_on:
+          type: string
+          format: date
+        proof_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AchievementStatusEnum'
+          readOnly: true
+        decision_note:
+          type: string
+          readOnly: true
+      required:
+      - achieved_on
+      - decision_note
+      - id
+      - issuer
+      - status
+      - title
+    AchievementStatusEnum:
+      enum:
+      - SELF_REPORTED
+      - PENDING
+      - VERIFIED
+      - REJECTED
+      type: string
+      description: |-
+        * `SELF_REPORTED` - Self-reported
+        * `PENDING` - Under review
+        * `VERIFIED` - Verified
+        * `REJECTED` - Not verified
+    ActionEnum:
+      enum:
+      - DISMISS
+      - WARN
+      - HIDE_CONTENT
+      - SUSPEND
+      type: string
+      description: |-
+        * `DISMISS` - DISMISS
+        * `WARN` - WARN
+        * `HIDE_CONTENT` - HIDE_CONTENT
+        * `SUSPEND` - SUSPEND
+    AdminAchievement:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        person:
+          allOf:
+          - $ref: '#/components/schemas/AdminPerson'
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        issuer:
+          type: string
+          readOnly: true
+        achieved_on:
+          type: string
+          format: date
+          readOnly: true
+        proof_url:
+          type: string
+          format: uri
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AchievementStatusEnum'
+          readOnly: true
+        decision_note:
+          type: string
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - achieved_on
+      - decision_note
+      - id
+      - issuer
+      - person
+      - proof_url
+      - status
+      - title
+      - updated_at
+    AdminInstitution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        short_name:
+          type: string
+          maxLength: 40
+        city:
+          type: string
+          maxLength: 80
+        state:
+          type: string
+          maxLength: 80
+        website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        is_active:
+          type: boolean
+        domains:
+          type: array
+          items:
+            type: string
+            maxLength: 120
+            pattern: ^([a-z0-9-]+\.)+[a-z]{2,}$
+        student_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - city
+      - id
+      - name
+      - state
+      - student_count
+    AdminPerson:
+      type: object
+      description: |-
+        The public summary of a person. Never add an email address here.
+
+        Load users with select_related("profile__institution", "profile__department").
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        handle:
+          type: string
+          nullable: true
+          readOnly: true
+        avatar:
+          type: string
+          nullable: true
+          readOnly: true
+        college:
+          type: string
+          readOnly: true
+        department:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+      required:
+      - avatar
+      - college
+      - department
+      - email
+      - full_name
+      - handle
+      - id
+      - is_active
+    AdminSkill:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        category:
+          type: string
+          readOnly: true
+        category_id:
+          type: string
+          format: uuid
+        is_active:
+          type: boolean
+        student_count:
+          type: integer
+          readOnly: true
+          default: 0
+        question_count:
+          type: integer
+          readOnly: true
+          default: 0
+      required:
+      - category
+      - category_id
+      - id
+      - name
+      - question_count
+      - student_count
+    AdminUser:
+      type: object
+      description: |-
+        The public summary of a person. Never add an email address here.
+
+        Load users with select_related("profile__institution", "profile__department").
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        handle:
+          type: string
+          nullable: true
+          readOnly: true
+        avatar:
+          type: string
+          nullable: true
+          readOnly: true
+        college:
+          type: string
+          readOnly: true
+        department:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        email_verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_seen_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        suspended_reason:
+          type: string
+          readOnly: true
+        college_verified:
+          type: boolean
+          readOnly: true
+        open_reports:
+          type: integer
+          readOnly: true
+      required:
+      - avatar
+      - college
+      - college_verified
+      - created_at
+      - department
+      - email
+      - email_verified_at
+      - full_name
+      - handle
+      - id
+      - is_active
+      - last_seen_at
+      - open_reports
+      - role
+      - suspended_reason
+    AdminVerification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        person:
+          allOf:
+          - $ref: '#/components/schemas/AdminPerson'
+          readOnly: true
+        institution:
+          type: string
+          readOnly: true
+        note:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/VerificationStatusEnum'
+          readOnly: true
+        decision_note:
+          type: string
+          readOnly: true
+        has_document:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        reviewed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - decision_note
+      - has_document
+      - id
+      - institution
+      - note
+      - person
+      - reviewed_at
+      - status
+    Assessment:
+      type: object
+      properties:
+        skill:
+          $ref: '#/components/schemas/SkillRef'
+        expires_at:
+          type: string
+          format: date-time
+        pass_percent:
+          type: integer
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+      required:
+      - expires_at
+      - pass_percent
+      - questions
+      - skill
+    AssessmentResult:
+      type: object
+      properties:
+        score:
+          type: integer
+        passed:
+          type: boolean
+        pass_percent:
+          type: integer
+      required:
+      - pass_percent
+      - passed
+      - score
+    AssessmentSubmit:
+      type: object
+      properties:
+        answers:
+          type: object
+          additionalProperties:
+            type: integer
+            maximum: 5
+            minimum: 0
+      required:
+      - answers
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        actor:
+          type: string
+          readOnly: true
+          default: Removed administrator
+        action:
+          type: string
+          readOnly: true
+        target_type:
+          type: string
+          readOnly: true
+        target_label:
+          type: string
+          readOnly: true
+        details:
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - actor
+      - created_at
+      - details
+      - id
+      - target_label
+      - target_type
+    Availability:
+      type: object
+      properties:
+        weekday:
+          allOf:
+          - $ref: '#/components/schemas/WeekdayEnum'
+          minimum: 0
+          maximum: 32767
+        start_time:
+          type: string
+          format: time
+        end_time:
+          type: string
+          format: time
+      required:
+      - end_time
+      - start_time
+      - weekday
+    AvailabilityUpdate:
+      type: object
+      properties:
+        slots:
+          type: array
+          items:
+            $ref: '#/components/schemas/Availability'
+      required:
+      - slots
+    Avatar:
+      type: object
+      properties:
+        avatar:
+          type: string
+          format: uri
+      required:
+      - avatar
+    BlankEnum:
+      enum:
+      - ''
+    CategoryEnum:
+      enum:
+      - WEB
+      - MOBILE
+      - AI_ML
+      - DATA
+      - HARDWARE
+      - DESIGN
+      - RESEARCH
+      - HACKATHON
+      - SOCIAL
+      - OTHER
+      type: string
+      description: |-
+        * `WEB` - Web app
+        * `MOBILE` - Mobile app
+        * `AI_ML` - AI and machine learning
+        * `DATA` - Data and analytics
+        * `HARDWARE` - Hardware and IoT
+        * `DESIGN` - Design
+        * `RESEARCH` - Research
+        * `HACKATHON` - Hackathon
+        * `SOCIAL` - Social impact
+        * `OTHER` - Other
+    ChangePassword:
+      type: object
+      properties:
+        current_password:
+          type: string
+          maxLength: 128
+        new_password:
+          type: string
+          maxLength: 128
+      required:
+      - current_password
+      - new_password
+    CollaborationModeEnum:
+      enum:
+      - ONLINE
+      - IN_PERSON
+      - FLEXIBLE
+      type: string
+      description: |-
+        * `ONLINE` - Online
+        * `IN_PERSON` - In person
+        * `FLEXIBLE` - Either
+    CollegeEmail:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    CommitmentEnum:
+      enum:
+      - LIGHT
+      - REGULAR
+      - INTENSIVE
+      type: string
+      description: |-
+        * `LIGHT` - 1 to 3 hours a week
+        * `REGULAR` - 4 to 7 hours a week
+        * `INTENSIVE` - 8 or more hours a week
+    Company:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        description:
+          type: string
+          maxLength: 1000
+      required:
+      - id
+      - name
+    Completion:
+      type: object
+      properties:
+        percent:
+          type: integer
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/CompletionStep'
+      required:
+      - percent
+      - steps
+    CompletionStep:
+      type: object
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        done:
+          type: boolean
+      required:
+      - done
+      - key
+      - label
+    Contribution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        author:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 1000
+        url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+        skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+            writeOnly: true
+          writeOnly: true
+        confirmed_by:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        confirmed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - author
+      - confirmed_at
+      - confirmed_by
+      - created_at
+      - id
+      - skills
+      - title
+    Conversation:
+      type: object
+      description: Pass context["user"] and context["last_messages"].
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        other:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          nullable: true
+          readOnly: true
+        other_last_read_at:
+          type: string
+          format: date-time
+          nullable: true
+          readOnly: true
+        last_message:
+          allOf:
+          - $ref: '#/components/schemas/Message'
+          nullable: true
+          readOnly: true
+        unread:
+          type: integer
+          readOnly: true
+        last_message_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - id
+      - last_message
+      - last_message_at
+      - other
+      - other_last_read_at
+      - unread
+    Decision:
+      type: object
+      properties:
+        approve:
+          type: boolean
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+      required:
+      - approve
+    Department:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+      required:
+      - id
+      - name
+    Email:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
+    GoalsEnum:
+      enum:
+      - LEARN
+      - TEACH
+      - BUILD
+      - HACKATHON
+      - PORTFOLIO
+      - INTERNSHIP
+      type: string
+      description: |-
+        * `LEARN` - Learn new skills
+        * `TEACH` - Teach others
+        * `BUILD` - Build projects
+        * `HACKATHON` - Join hackathons
+        * `PORTFOLIO` - Grow my portfolio
+        * `INTERNSHIP` - Find internships
+    Institution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        short_name:
+          type: string
+          maxLength: 40
+        city:
+          type: string
+          maxLength: 80
+        state:
+          type: string
+          maxLength: 80
+      required:
+      - city
+      - id
+      - name
+      - state
+    Interest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 60
+      required:
+      - id
+      - name
+    Invitation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        project:
+          type: object
+          properties:
+            id:
+              type: string
+            title:
+              type: string
+          readOnly: true
+        user:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/InvitationKindEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RequestStatusEnum'
+          readOnly: true
+        role:
+          type: string
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        responded_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - id
+      - kind
+      - message
+      - project
+      - responded_at
+      - role
+      - status
+      - user
+    InvitationKindEnum:
+      enum:
+      - INVITE
+      - JOIN_REQUEST
+      type: string
+      description: |-
+        * `INVITE` - Invitation
+        * `JOIN_REQUEST` - Request to join
+    Invite:
+      type: object
+      properties:
+        message:
+          type: string
+          default: ''
+          maxLength: 500
+        role:
+          type: string
+          default: ''
+          maxLength: 80
+        user_id:
+          type: string
+          format: uuid
+      required:
+      - user_id
+    Join:
+      type: object
+      properties:
+        message:
+          type: string
+          default: ''
+          maxLength: 500
+        role:
+          type: string
+          default: ''
+          maxLength: 80
+    LabelsEnum:
+      enum:
+      - SELF_REPORTED
+      - PEER_ENDORSED
+      - ASSESSMENT_VERIFIED
+      - EVIDENCE_BACKED
+      type: string
+      description: |-
+        * `SELF_REPORTED` - Self-reported
+        * `PEER_ENDORSED` - Peer-endorsed
+        * `ASSESSMENT_VERIFIED` - Assessment-verified
+        * `EVIDENCE_BACKED` - Evidence-backed
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+      required:
+      - email
+      - password
+    Me:
+      type: object
+      description: |-
+        The public summary of a person. Never add an email address here.
+
+        Load users with select_related("profile__institution", "profile__department").
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        handle:
+          type: string
+          nullable: true
+          readOnly: true
+        avatar:
+          type: string
+          nullable: true
+          readOnly: true
+        college:
+          type: string
+          readOnly: true
+        department:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          readOnly: true
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleEnum'
+          readOnly: true
+        email_verified:
+          type: boolean
+          readOnly: true
+        onboarded:
+          type: boolean
+          readOnly: true
+        college_verified:
+          type: boolean
+          readOnly: true
+      required:
+      - avatar
+      - college
+      - college_verified
+      - department
+      - email
+      - email_verified
+      - full_name
+      - handle
+      - id
+      - onboarded
+      - role
+    Message:
+      type: object
+      description: All values are plain strings, so the result can also be sent over
+        the WebSocket.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        conversation:
+          type: string
+          format: uuid
+          readOnly: true
+        sender:
+          type: string
+          format: uuid
+          readOnly: true
+        body:
+          type: string
+          readOnly: true
+        is_removed:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - body
+      - conversation
+      - created_at
+      - id
+      - is_removed
+      - sender
+    MessageCreate:
+      type: object
+      properties:
+        body:
+          type: string
+          maxLength: 4000
+      required:
+      - body
+    Milestone:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 1000
+        assignee:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        assignee_id:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+        due_date:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/MilestoneStatusEnum'
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - assignee
+      - completed_at
+      - id
+      - title
+    MilestoneStatusEnum:
+      enum:
+      - TODO
+      - IN_PROGRESS
+      - DONE
+      type: string
+      description: |-
+        * `TODO` - To do
+        * `IN_PROGRESS` - In progress
+        * `DONE` - Done
+    MySkill:
+      type: object
+      description: Needs StudentSkill.objects.with_trust().
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        skill:
+          allOf:
+          - $ref: '#/components/schemas/Skill'
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/SkillKindEnum'
+          readOnly: true
+        proficiency:
+          allOf:
+          - $ref: '#/components/schemas/ProficiencyEnum'
+          readOnly: true
+          description: |-
+            Current level when offered, target level when wanted.
+
+            * `1` - Beginner
+            * `2` - Intermediate
+            * `3` - Advanced
+            * `4` - Expert
+        description:
+          type: string
+          readOnly: true
+        evidence_url:
+          type: string
+          format: uri
+          readOnly: true
+        labels:
+          type: array
+          items:
+            $ref: '#/components/schemas/LabelsEnum'
+          readOnly: true
+        endorsement_count:
+          type: integer
+          readOnly: true
+        evidence_count:
+          type: integer
+          readOnly: true
+        can_assess:
+          type: boolean
+          readOnly: true
+      required:
+      - can_assess
+      - description
+      - endorsement_count
+      - evidence_count
+      - evidence_url
+      - id
+      - kind
+      - labels
+      - proficiency
+      - skill
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/NotificationKindEnum'
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        body:
+          type: string
+          readOnly: true
+        link:
+          type: string
+          readOnly: true
+          description: Path inside the app.
+        read_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - body
+      - created_at
+      - id
+      - kind
+      - link
+      - read_at
+      - title
+    NotificationKindEnum:
+      enum:
+      - REQUEST_RECEIVED
+      - REQUEST_ACCEPTED
+      - REQUEST_REJECTED
+      - PROJECT_INVITE
+      - PROJECT_JOIN_REQUEST
+      - PROJECT_UPDATE
+      - MILESTONE_UPDATE
+      - MESSAGE
+      - SESSION_PROPOSED
+      - SESSION_UPDATE
+      - SESSION_REMINDER
+      - REVIEW_RECEIVED
+      - VERIFICATION
+      - SYSTEM
+      type: string
+      description: |-
+        * `REQUEST_RECEIVED` - New collaboration request
+        * `REQUEST_ACCEPTED` - Request accepted
+        * `REQUEST_REJECTED` - Request declined
+        * `PROJECT_INVITE` - Project invitation
+        * `PROJECT_JOIN_REQUEST` - Request to join a project
+        * `PROJECT_UPDATE` - Project update
+        * `MILESTONE_UPDATE` - Milestone update
+        * `MESSAGE` - New message
+        * `SESSION_PROPOSED` - Session proposed
+        * `SESSION_UPDATE` - Session update
+        * `SESSION_REMINDER` - Session reminder
+        * `REVIEW_RECEIVED` - New feedback
+        * `VERIFICATION` - Verification result
+        * `SYSTEM` - SkillSwap
+    OpenConversation:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+      required:
+      - user_id
+    Opportunity:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        company:
+          allOf:
+          - $ref: '#/components/schemas/Company'
+          readOnly: true
+        company_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 5000
+        kind:
+          $ref: '#/components/schemas/OpportunityKindEnum'
+        mode:
+          $ref: '#/components/schemas/OpportunityModeEnum'
+        location:
+          type: string
+          maxLength: 120
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+        skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+            writeOnly: true
+          writeOnly: true
+        apply_url:
+          type: string
+          format: uri
+          maxLength: 200
+        closes_on:
+          type: string
+          format: date
+        is_published:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - apply_url
+      - closes_on
+      - company
+      - company_id
+      - created_at
+      - description
+      - id
+      - kind
+      - skill_ids
+      - skills
+      - title
+    OpportunityKindEnum:
+      enum:
+      - INTERNSHIP
+      - PROJECT
+      - CHALLENGE
+      type: string
+      description: |-
+        * `INTERNSHIP` - Internship
+        * `PROJECT` - Project
+        * `CHALLENGE` - Challenge
+    OpportunityMatch:
+      type: object
+      properties:
+        type:
+          $ref: '#/components/schemas/TypeEnum'
+        match:
+          $ref: '#/components/schemas/Score'
+        project:
+          allOf:
+          - $ref: '#/components/schemas/ProjectCard'
+          nullable: true
+        opportunity:
+          allOf:
+          - $ref: '#/components/schemas/Opportunity'
+          nullable: true
+      required:
+      - match
+      - opportunity
+      - project
+      - type
+    OpportunityModeEnum:
+      enum:
+      - ONLINE
+      - IN_PERSON
+      - FLEXIBLE
+      type: string
+      description: |-
+        * `ONLINE` - Remote
+        * `IN_PERSON` - On site
+        * `FLEXIBLE` - Hybrid
+    PaginatedAdminAchievementList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminAchievement'
+    PaginatedAdminInstitutionList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminInstitution'
+    PaginatedAdminSkillList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminSkill'
+    PaginatedAdminUserList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUser'
+    PaginatedAdminVerificationList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminVerification'
+    PaginatedAuditLogList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditLog'
+    PaginatedCompanyList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Company'
+    PaginatedConversationList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Conversation'
+    PaginatedInstitutionList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Institution'
+    PaginatedInvitationList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Invitation'
+    PaginatedMessageList:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+        next_cursor:
+          type: string
+          nullable: true
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+    PaginatedOpportunityList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Opportunity'
+    PaginatedOpportunityMatchList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/OpportunityMatch'
+    PaginatedProjectCardList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectCard'
+    PaginatedReportList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+    PaginatedRequestList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Request'
+    PaginatedReviewList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Review'
+    PaginatedSessionList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Session'
+    PaginatedSkillList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Skill'
+    PaginatedStudentCardList:
+      type: object
+      required:
+      - count
+      - page
+      - total_pages
+      - results
+      properties:
+        count:
+          type: integer
+        page:
+          type: integer
+        total_pages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentCard'
+    Password:
+      type: object
+      properties:
+        password:
+          type: string
+          maxLength: 128
+      required:
+      - password
+    PatchedAchievement:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        issuer:
+          type: string
+          maxLength: 160
+        achieved_on:
+          type: string
+          format: date
+        proof_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AchievementStatusEnum'
+          readOnly: true
+        decision_note:
+          type: string
+          readOnly: true
+    PatchedAdminInstitution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+        short_name:
+          type: string
+          maxLength: 40
+        city:
+          type: string
+          maxLength: 80
+        state:
+          type: string
+          maxLength: 80
+        website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        is_active:
+          type: boolean
+        domains:
+          type: array
+          items:
+            type: string
+            maxLength: 120
+            pattern: ^([a-z0-9-]+\.)+[a-z]{2,}$
+        student_count:
+          type: integer
+          readOnly: true
+          default: 0
+    PatchedAdminSkill:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        category:
+          type: string
+          readOnly: true
+        category_id:
+          type: string
+          format: uuid
+        is_active:
+          type: boolean
+        student_count:
+          type: integer
+          readOnly: true
+          default: 0
+        question_count:
+          type: integer
+          readOnly: true
+          default: 0
+    PatchedCompany:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 160
+        website:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        description:
+          type: string
+          maxLength: 1000
+    PatchedMemberUpdate:
+      type: object
+      properties:
+        role:
+          type: string
+          maxLength: 80
+        make_lead:
+          type: boolean
+          default: false
+    PatchedMilestone:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 1000
+        assignee:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        assignee_id:
+          type: string
+          format: uuid
+          writeOnly: true
+          nullable: true
+        due_date:
+          type: string
+          format: date
+          nullable: true
+        status:
+          $ref: '#/components/schemas/MilestoneStatusEnum'
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+    PatchedOpportunity:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        company:
+          allOf:
+          - $ref: '#/components/schemas/Company'
+          readOnly: true
+        company_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        title:
+          type: string
+          maxLength: 160
+        description:
+          type: string
+          maxLength: 5000
+        kind:
+          $ref: '#/components/schemas/OpportunityKindEnum'
+        mode:
+          $ref: '#/components/schemas/OpportunityModeEnum'
+        location:
+          type: string
+          maxLength: 120
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+        skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+            writeOnly: true
+          writeOnly: true
+        apply_url:
+          type: string
+          format: uri
+          maxLength: 200
+        closes_on:
+          type: string
+          format: date
+        is_published:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedPlatformSettings:
+      type: object
+      properties:
+        registration_open:
+          type: boolean
+        announcement:
+          type: string
+          maxLength: 300
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedPortfolioSettings:
+      type: object
+      properties:
+        headline:
+          type: string
+          maxLength: 140
+        visibility:
+          $ref: '#/components/schemas/VisibilityEnum'
+        show_feedback:
+          type: boolean
+        show_sessions:
+          type: boolean
+        show_reputation:
+          type: boolean
+    PatchedProfile:
+      type: object
+      description: The student's own profile, including private fields.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        handle:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        full_name:
+          type: string
+          maxLength: 120
+          minLength: 2
+        avatar:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        bio:
+          type: string
+          maxLength: 600
+        institution:
+          allOf:
+          - $ref: '#/components/schemas/Institution'
+          readOnly: true
+        institution_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        department:
+          allOf:
+          - $ref: '#/components/schemas/Department'
+          readOnly: true
+        department_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        academic_year:
+          type: integer
+          maximum: 6
+          minimum: 1
+          nullable: true
+          description: 1 to 5 for undergraduate years, 6 for postgraduate.
+        college_email:
+          type: string
+          format: email
+          readOnly: true
+        college_verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        interests:
+          type: array
+          items:
+            $ref: '#/components/schemas/Interest'
+          readOnly: true
+        interest_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+            writeOnly: true
+          writeOnly: true
+        github_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        linkedin_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        website_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        goals:
+          type: array
+          items:
+            $ref: '#/components/schemas/GoalsEnum'
+          maxItems: 6
+        collaboration_mode:
+          oneOf:
+          - $ref: '#/components/schemas/CollaborationModeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        commitment:
+          oneOf:
+          - $ref: '#/components/schemas/CommitmentEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        is_discoverable:
+          type: boolean
+        email_notifications:
+          type: boolean
+        onboarding_completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        availability:
+          type: array
+          items:
+            $ref: '#/components/schemas/Availability'
+          readOnly: true
+        completion:
+          allOf:
+          - $ref: '#/components/schemas/Completion'
+          readOnly: true
+    PatchedProjectWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 140
+        description:
+          type: string
+          maxLength: 5000
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        team_size:
+          type: integer
+          maximum: 20
+          minimum: 2
+        deadline:
+          type: string
+          format: date
+          nullable: true
+        repository_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        demo_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectSkillInput'
+    PatchedRepository:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 400
+    PatchedStudentSkillUpdate:
+      type: object
+      properties:
+        proficiency:
+          allOf:
+          - $ref: '#/components/schemas/ProficiencyEnum'
+          description: |-
+            Current level when offered, target level when wanted.
+
+            * `1` - Beginner
+            * `2` - Intermediate
+            * `3` - Advanced
+            * `4` - Expert
+          minimum: 0
+          maximum: 32767
+        description:
+          type: string
+          maxLength: 400
+        evidence_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+    PatchedUserStatus:
+      type: object
+      properties:
+        is_active:
+          type: boolean
+        reason:
+          type: string
+          default: ''
+          maxLength: 300
+    PendingReview:
+      type: object
+      properties:
+        person:
+          $ref: '#/components/schemas/Person'
+        session_id:
+          type: string
+          format: uuid
+          nullable: true
+        project_id:
+          type: string
+          format: uuid
+          nullable: true
+        title:
+          type: string
+        completed_at:
+          type: string
+          format: date-time
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+      required:
+      - completed_at
+      - person
+      - project_id
+      - session_id
+      - skills
+      - title
+    Person:
+      type: object
+      description: |-
+        The public summary of a person. Never add an email address here.
+
+        Load users with select_related("profile__institution", "profile__department").
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        handle:
+          type: string
+          nullable: true
+          readOnly: true
+        avatar:
+          type: string
+          nullable: true
+          readOnly: true
+        college:
+          type: string
+          readOnly: true
+        department:
+          type: string
+          readOnly: true
+      required:
+      - avatar
+      - college
+      - department
+      - full_name
+      - handle
+      - id
+    PlatformSettings:
+      type: object
+      properties:
+        registration_open:
+          type: boolean
+        announcement:
+          type: string
+          maxLength: 300
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - updated_at
+    Portfolio:
+      type: object
+      properties:
+        handle:
+          type: string
+        person:
+          $ref: '#/components/schemas/Person'
+        academic_year:
+          type: integer
+        college_verified:
+          type: boolean
+          readOnly: true
+        bio:
+          type: string
+        github_url:
+          type: string
+        linkedin_url:
+          type: string
+        website_url:
+          type: string
+        settings:
+          $ref: '#/components/schemas/PortfolioSettings'
+        is_owner:
+          type: boolean
+          readOnly: true
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentSkill'
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioProject'
+        contributions:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioContribution'
+        repositories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Repository'
+        achievements:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicAchievement'
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortfolioSession'
+        session_count:
+          type: integer
+          nullable: true
+        reviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/Review'
+        reputation:
+          allOf:
+          - $ref: '#/components/schemas/Reputation'
+          nullable: true
+      required:
+      - academic_year
+      - achievements
+      - bio
+      - college_verified
+      - contributions
+      - github_url
+      - handle
+      - is_owner
+      - linkedin_url
+      - person
+      - projects
+      - repositories
+      - reputation
+      - reviews
+      - session_count
+      - sessions
+      - settings
+      - skills
+      - website_url
+    PortfolioContribution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        url:
+          type: string
+        project:
+          type: string
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillRef'
+        confirmed_by:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          nullable: true
+        confirmed_at:
+          type: string
+          format: date-time
+      required:
+      - confirmed_at
+      - confirmed_by
+      - description
+      - id
+      - project
+      - skills
+      - title
+      - url
+    PortfolioProject:
+      type: object
+      description: Built from a ProjectMember row.
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        completed_at:
+          type: string
+          format: date-time
+        repository_url:
+          type: string
+        demo_url:
+          type: string
+        role:
+          type: string
+        team_count:
+          type: integer
+          readOnly: true
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+      required:
+      - category
+      - completed_at
+      - demo_url
+      - description
+      - id
+      - repository_url
+      - role
+      - skills
+      - team_count
+      - title
+    PortfolioSession:
+      type: object
+      description: The partner is not named. They did not agree to appear on this
+        page.
+      properties:
+        id:
+          type: string
+          format: uuid
+        skill:
+          type: string
+        completed_at:
+          type: string
+          format: date-time
+        taught:
+          type: boolean
+          readOnly: true
+      required:
+      - completed_at
+      - id
+      - skill
+      - taught
+    PortfolioSettings:
+      type: object
+      properties:
+        headline:
+          type: string
+          maxLength: 140
+        visibility:
+          $ref: '#/components/schemas/VisibilityEnum'
+        show_feedback:
+          type: boolean
+        show_sessions:
+          type: boolean
+        show_reputation:
+          type: boolean
+    ProficiencyEnum:
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      type: integer
+      description: |-
+        * `1` - Beginner
+        * `2` - Intermediate
+        * `3` - Advanced
+        * `4` - Expert
+    Profile:
+      type: object
+      description: The student's own profile, including private fields.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        handle:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        full_name:
+          type: string
+          maxLength: 120
+          minLength: 2
+        avatar:
+          type: string
+          format: uri
+          nullable: true
+          readOnly: true
+        bio:
+          type: string
+          maxLength: 600
+        institution:
+          allOf:
+          - $ref: '#/components/schemas/Institution'
+          readOnly: true
+        institution_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        department:
+          allOf:
+          - $ref: '#/components/schemas/Department'
+          readOnly: true
+        department_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        academic_year:
+          type: integer
+          maximum: 6
+          minimum: 1
+          nullable: true
+          description: 1 to 5 for undergraduate years, 6 for postgraduate.
+        college_email:
+          type: string
+          format: email
+          readOnly: true
+        college_verified_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        interests:
+          type: array
+          items:
+            $ref: '#/components/schemas/Interest'
+          readOnly: true
+        interest_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+            writeOnly: true
+          writeOnly: true
+        github_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        linkedin_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        website_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        goals:
+          type: array
+          items:
+            $ref: '#/components/schemas/GoalsEnum'
+          maxItems: 6
+        collaboration_mode:
+          oneOf:
+          - $ref: '#/components/schemas/CollaborationModeEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        commitment:
+          oneOf:
+          - $ref: '#/components/schemas/CommitmentEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        is_discoverable:
+          type: boolean
+        email_notifications:
+          type: boolean
+        onboarding_completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        availability:
+          type: array
+          items:
+            $ref: '#/components/schemas/Availability'
+          readOnly: true
+        completion:
+          allOf:
+          - $ref: '#/components/schemas/Completion'
+          readOnly: true
+      required:
+      - availability
+      - avatar
+      - college_email
+      - college_verified_at
+      - completion
+      - department
+      - department_id
+      - full_name
+      - handle
+      - id
+      - institution
+      - institution_id
+      - interest_ids
+      - interests
+      - onboarding_completed_at
+    ProjectCard:
+      type: object
+      description: Load rows with services.with_card_data().
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProjectStatusEnum'
+          readOnly: true
+        team_size:
+          type: integer
+          readOnly: true
+        member_count:
+          type: integer
+          readOnly: true
+        deadline:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        lead:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        required_skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectSkill'
+          readOnly: true
+        milestone_count:
+          type: integer
+          readOnly: true
+        milestones_done:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - category
+      - created_at
+      - deadline
+      - description
+      - id
+      - lead
+      - member_count
+      - milestone_count
+      - milestones_done
+      - required_skills
+      - status
+      - team_size
+      - title
+    ProjectDetail:
+      type: object
+      description: Pass context["user"] and context["missing"].
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        description:
+          type: string
+          readOnly: true
+        category:
+          allOf:
+          - $ref: '#/components/schemas/CategoryEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ProjectStatusEnum'
+          readOnly: true
+        team_size:
+          type: integer
+          readOnly: true
+        member_count:
+          type: integer
+          readOnly: true
+        deadline:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        lead:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        required_skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectSkill'
+          readOnly: true
+        milestone_count:
+          type: integer
+          readOnly: true
+        milestones_done:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        repository_url:
+          type: string
+          format: uri
+          readOnly: true
+        demo_url:
+          type: string
+          format: uri
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectMember'
+          readOnly: true
+        missing_skill_ids:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        is_member:
+          type: boolean
+          readOnly: true
+        is_lead:
+          type: boolean
+          readOnly: true
+        is_hidden:
+          type: boolean
+          readOnly: true
+        my_invitation:
+          allOf:
+          - $ref: '#/components/schemas/Invitation'
+          nullable: true
+          readOnly: true
+      required:
+      - category
+      - completed_at
+      - created_at
+      - deadline
+      - demo_url
+      - description
+      - id
+      - is_hidden
+      - is_lead
+      - is_member
+      - lead
+      - member_count
+      - members
+      - milestone_count
+      - milestones_done
+      - missing_skill_ids
+      - my_invitation
+      - repository_url
+      - required_skills
+      - status
+      - team_size
+      - title
+    ProjectMember:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        user:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        role:
+          type: string
+          readOnly: true
+        is_lead:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - is_lead
+      - role
+      - user
+    ProjectSkill:
+      type: object
+      properties:
+        skill:
+          allOf:
+          - $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+        min_proficiency:
+          allOf:
+          - $ref: '#/components/schemas/ProficiencyEnum'
+          minimum: 0
+          maximum: 32767
+      required:
+      - skill
+    ProjectSkillInput:
+      type: object
+      properties:
+        skill_id:
+          type: string
+          format: uuid
+        min_proficiency:
+          allOf:
+          - $ref: '#/components/schemas/ProficiencyEnum'
+          default: 2
+      required:
+      - skill_id
+    ProjectStatus:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/ProjectStatusEnum'
+      required:
+      - status
+    ProjectStatusEnum:
+      enum:
+      - RECRUITING
+      - IN_PROGRESS
+      - COMPLETED
+      - ARCHIVED
+      type: string
+      description: |-
+        * `RECRUITING` - Looking for teammates
+        * `IN_PROGRESS` - In progress
+        * `COMPLETED` - Completed
+        * `ARCHIVED` - Archived
+    ProjectWrite:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 140
+        description:
+          type: string
+          maxLength: 5000
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        team_size:
+          type: integer
+          maximum: 20
+          minimum: 2
+        deadline:
+          type: string
+          format: date
+          nullable: true
+        repository_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        demo_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        skills:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectSkillInput'
+      required:
+      - category
+      - description
+      - skills
+      - team_size
+      - title
+    PublicAchievement:
+      type: object
+      description: Outsiders see verified or self-reported. A review in progress is
+        private.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        title:
+          type: string
+          maxLength: 160
+        issuer:
+          type: string
+          maxLength: 160
+        achieved_on:
+          type: string
+          format: date
+        proof_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        status:
+          type: string
+          readOnly: true
+      required:
+      - achieved_on
+      - id
+      - issuer
+      - status
+      - title
+    PublicSettings:
+      type: object
+      properties:
+        registration_open:
+          type: boolean
+          readOnly: true
+        announcement:
+          type: string
+          readOnly: true
+      required:
+      - announcement
+      - registration_open
+    Question:
+      type: object
+      description: The correct option is never sent to the browser.
+      properties:
+        id:
+          type: string
+          format: uuid
+        prompt:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - options
+      - prompt
+    ReasonEnum:
+      enum:
+      - SPAM
+      - HARASSMENT
+      - FAKE
+      - INAPPROPRIATE
+      - OTHER
+      type: string
+      description: |-
+        * `SPAM` - Spam
+        * `HARASSMENT` - Harassment
+        * `FAKE` - Fake profile or claim
+        * `INAPPROPRIATE` - Inappropriate content
+        * `OTHER` - Something else
+    Register:
+      type: object
+      properties:
+        full_name:
+          type: string
+          maxLength: 120
+          minLength: 2
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+      required:
+      - email
+      - full_name
+      - password
+    Relationship:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/RelationshipStatusEnum'
+        request_id:
+          type: string
+          format: uuid
+          nullable: true
+        can_message:
+          type: boolean
+      required:
+      - can_message
+      - request_id
+      - status
+    RelationshipStatusEnum:
+      enum:
+      - NONE
+      - SENT
+      - RECEIVED
+      - CONNECTED
+      type: string
+      description: |-
+        * `NONE` - NONE
+        * `SENT` - SENT
+        * `RECEIVED` - RECEIVED
+        * `CONNECTED` - CONNECTED
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        reporter:
+          allOf:
+          - $ref: '#/components/schemas/AdminPerson'
+          readOnly: true
+        reported_user:
+          allOf:
+          - $ref: '#/components/schemas/AdminPerson'
+          readOnly: true
+        target_type:
+          allOf:
+          - $ref: '#/components/schemas/TargetTypeEnum'
+          readOnly: true
+        target_id:
+          type: string
+          format: uuid
+          readOnly: true
+        snapshot:
+          type: string
+          readOnly: true
+        reason:
+          allOf:
+          - $ref: '#/components/schemas/ReasonEnum'
+          readOnly: true
+        details:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ReportStatusEnum'
+          readOnly: true
+          default: OPEN
+        resolution_note:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - details
+      - id
+      - reason
+      - reported_user
+      - reporter
+      - resolution_note
+      - resolved_at
+      - snapshot
+      - status
+      - target_id
+      - target_type
+    ReportCreate:
+      type: object
+      properties:
+        target_type:
+          $ref: '#/components/schemas/TargetTypeEnum'
+        target_id:
+          type: string
+          format: uuid
+        reason:
+          $ref: '#/components/schemas/ReasonEnum'
+        details:
+          type: string
+          default: ''
+          maxLength: 1000
+      required:
+      - reason
+      - target_id
+      - target_type
+    ReportStatusEnum:
+      enum:
+      - OPEN
+      - ACTIONED
+      - DISMISSED
+      type: string
+      description: |-
+        * `OPEN` - Open
+        * `ACTIONED` - Action taken
+        * `DISMISSED` - Dismissed
+    Repository:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        url:
+          type: string
+          format: uri
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 400
+      required:
+      - id
+      - name
+      - url
+    Reputation:
+      type: object
+      properties:
+        score:
+          type: number
+          format: double
+        components:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReputationComponent'
+      required:
+      - components
+      - score
+    ReputationComponent:
+      type: object
+      properties:
+        key:
+          type: string
+        label:
+          type: string
+        points:
+          type: number
+          format: double
+        max_points:
+          type: integer
+        count:
+          type: integer
+        explanation:
+          type: string
+      required:
+      - count
+      - explanation
+      - key
+      - label
+      - max_points
+      - points
+    Request:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sender:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        recipient:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/RequestKindEnum'
+          readOnly: true
+        skill:
+          allOf:
+          - $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+        offered_skill:
+          allOf:
+          - $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+        message:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RequestStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        responded_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - id
+      - kind
+      - message
+      - offered_skill
+      - recipient
+      - responded_at
+      - sender
+      - skill
+      - status
+    RequestCreate:
+      type: object
+      properties:
+        recipient_id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/RequestKindEnum'
+        skill_id:
+          type: string
+          format: uuid
+          nullable: true
+        offered_skill_id:
+          type: string
+          format: uuid
+          nullable: true
+        message:
+          type: string
+          default: ''
+          maxLength: 500
+      required:
+      - kind
+      - recipient_id
+    RequestKindEnum:
+      enum:
+      - LEARN
+      - SWAP
+      - TEAM_UP
+      type: string
+      description: |-
+        * `LEARN` - Learn from you
+        * `SWAP` - Swap skills
+        * `TEAM_UP` - Team up
+    RequestStatusEnum:
+      enum:
+      - PENDING
+      - ACCEPTED
+      - REJECTED
+      - CANCELLED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `ACCEPTED` - Accepted
+        * `REJECTED` - Rejected
+        * `CANCELLED` - Cancelled
+    Reschedule:
+      type: object
+      properties:
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+      required:
+      - ends_at
+      - starts_at
+    ResetPassword:
+      type: object
+      properties:
+        uid:
+          type: string
+          maxLength: 100
+        token:
+          type: string
+          maxLength: 200
+        password:
+          type: string
+          maxLength: 128
+      required:
+      - password
+      - token
+      - uid
+    Resolve:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/ActionEnum'
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+      required:
+      - action
+    Review:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        reviewer:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        reliability:
+          type: integer
+          readOnly: true
+        communication:
+          type: integer
+          readOnly: true
+        skill_quality:
+          type: integer
+          readOnly: true
+        average:
+          type: number
+          format: double
+          readOnly: true
+        comment:
+          type: string
+          readOnly: true
+        context:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - average
+      - comment
+      - communication
+      - context
+      - created_at
+      - id
+      - reliability
+      - reviewer
+      - skill_quality
+    ReviewCreate:
+      type: object
+      properties:
+        reviewee_id:
+          type: string
+          format: uuid
+        session_id:
+          type: string
+          format: uuid
+          nullable: true
+        project_id:
+          type: string
+          format: uuid
+          nullable: true
+        reliability:
+          type: integer
+          maximum: 5
+          minimum: 1
+        communication:
+          type: integer
+          maximum: 5
+          minimum: 1
+        skill_quality:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comment:
+          type: string
+          maxLength: 600
+        endorsed_skill_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+      required:
+      - communication
+      - reliability
+      - reviewee_id
+      - skill_quality
+    RoleEnum:
+      enum:
+      - STUDENT
+      - COLLEGE_ADMIN
+      - COMPANY
+      - PLATFORM_ADMIN
+      type: string
+      description: |-
+        * `STUDENT` - Student
+        * `COLLEGE_ADMIN` - College administrator
+        * `COMPANY` - Company
+        * `PLATFORM_ADMIN` - Platform administrator
+    Score:
+      type: object
+      properties:
+        total:
+          type: number
+          format: double
+        skill:
+          type: number
+          format: double
+        goal:
+          type: number
+          format: double
+        availability:
+          type: number
+          format: double
+        preference:
+          type: number
+          format: double
+        is_reciprocal:
+          type: boolean
+        reasons:
+          type: array
+          items:
+            type: object
+            additionalProperties:
+              type: string
+      required:
+      - availability
+      - goal
+      - is_reciprocal
+      - preference
+      - reasons
+      - skill
+      - total
+    Sections:
+      type: object
+      properties:
+        recommended:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentCard'
+        partners:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentCard'
+        experts:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentCard'
+        teammates:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentCard'
+        recently_active:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentCard'
+      required:
+      - experts
+      - partners
+      - recently_active
+      - recommended
+      - teammates
+    Session:
+      type: object
+      description: Pass context["user"]. Several fields are written from that person's
+        point of view.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        organizer:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        partner:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        skill:
+          allOf:
+          - $ref: '#/components/schemas/SkillRef'
+          readOnly: true
+        topic:
+          type: string
+          readOnly: true
+        agenda:
+          type: string
+          readOnly: true
+        starts_at:
+          type: string
+          format: date-time
+          readOnly: true
+        ends_at:
+          type: string
+          format: date-time
+          readOnly: true
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/SessionModeEnum'
+          readOnly: true
+        meeting_url:
+          type: string
+          format: uri
+          readOnly: true
+        location:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/SessionStatusEnum'
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        teaching:
+          type: string
+          readOnly: true
+        needs_my_response:
+          type: boolean
+          readOnly: true
+        confirmed_by_me:
+          type: boolean
+          readOnly: true
+        confirmed_by_other:
+          type: boolean
+          readOnly: true
+      required:
+      - agenda
+      - completed_at
+      - confirmed_by_me
+      - confirmed_by_other
+      - ends_at
+      - id
+      - location
+      - meeting_url
+      - mode
+      - needs_my_response
+      - organizer
+      - partner
+      - skill
+      - starts_at
+      - status
+      - teaching
+      - topic
+    SessionCreate:
+      type: object
+      properties:
+        partner_id:
+          type: string
+          format: uuid
+        skill_id:
+          type: string
+          format: uuid
+        teaching:
+          allOf:
+          - $ref: '#/components/schemas/TeachingEnum'
+          default: THEM
+        topic:
+          type: string
+          maxLength: 160
+        agenda:
+          type: string
+          maxLength: 1000
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+        mode:
+          $ref: '#/components/schemas/SessionModeEnum'
+        meeting_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+        location:
+          type: string
+          maxLength: 160
+      required:
+      - ends_at
+      - partner_id
+      - skill_id
+      - starts_at
+      - topic
+    SessionModeEnum:
+      enum:
+      - ONLINE
+      - IN_PERSON
+      type: string
+      description: |-
+        * `ONLINE` - Online
+        * `IN_PERSON` - In person
+    SessionStatusEnum:
+      enum:
+      - PROPOSED
+      - ACCEPTED
+      - REJECTED
+      - CANCELLED
+      - COMPLETED
+      type: string
+      description: |-
+        * `PROPOSED` - Waiting for a reply
+        * `ACCEPTED` - Scheduled
+        * `REJECTED` - Declined
+        * `CANCELLED` - Cancelled
+        * `COMPLETED` - Completed
+    Skill:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        category:
+          type: string
+          readOnly: true
+      required:
+      - category
+      - id
+      - name
+    SkillCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+      required:
+      - id
+      - name
+    SkillKindEnum:
+      enum:
+      - OFFERED
+      - WANTED
+      type: string
+      description: |-
+        * `OFFERED` - Can teach
+        * `WANTED` - Wants to learn
+    SkillRef:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+      required:
+      - id
+      - name
+    StudentCard:
+      type: object
+      description: |-
+        What one student may see about another. Load rows with services.for_cards().
+
+        Pass context["scores"], a map of profile id to score, to show compatibility.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        handle:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        user:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        academic_year:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: 1 to 5 for undergraduate years, 6 for postgraduate.
+        bio:
+          type: string
+          readOnly: true
+        skills_offered:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentSkill'
+          readOnly: true
+        skills_wanted:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentSkill'
+          readOnly: true
+        college_verified:
+          type: boolean
+          readOnly: true
+        has_portfolio:
+          type: boolean
+          readOnly: true
+        reputation_score:
+          type: number
+          format: double
+          maximum: 10000
+          minimum: -10000
+          exclusiveMaximum: true
+          exclusiveMinimum: true
+          readOnly: true
+        match:
+          allOf:
+          - $ref: '#/components/schemas/Score'
+          nullable: true
+          readOnly: true
+      required:
+      - academic_year
+      - bio
+      - college_verified
+      - handle
+      - has_portfolio
+      - id
+      - match
+      - reputation_score
+      - skills_offered
+      - skills_wanted
+      - user
+    StudentDetail:
+      type: object
+      description: |-
+        What one student may see about another. Load rows with services.for_cards().
+
+        Pass context["scores"], a map of profile id to score, to show compatibility.
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        handle:
+          type: string
+          readOnly: true
+          pattern: ^[-a-zA-Z0-9_]+$
+        user:
+          allOf:
+          - $ref: '#/components/schemas/Person'
+          readOnly: true
+        academic_year:
+          type: integer
+          readOnly: true
+          nullable: true
+          description: 1 to 5 for undergraduate years, 6 for postgraduate.
+        bio:
+          type: string
+          readOnly: true
+        skills_offered:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentSkill'
+          readOnly: true
+        skills_wanted:
+          type: array
+          items:
+            $ref: '#/components/schemas/StudentSkill'
+          readOnly: true
+        college_verified:
+          type: boolean
+          readOnly: true
+        has_portfolio:
+          type: boolean
+          readOnly: true
+        reputation_score:
+          type: number
+          format: double
+          maximum: 10000
+          minimum: -10000
+          exclusiveMaximum: true
+          exclusiveMinimum: true
+          readOnly: true
+        match:
+          allOf:
+          - $ref: '#/components/schemas/Score'
+          nullable: true
+          readOnly: true
+        interests:
+          type: array
+          items:
+            $ref: '#/components/schemas/Interest'
+          readOnly: true
+        goals:
+          type: array
+          items:
+            $ref: '#/components/schemas/GoalsEnum'
+          readOnly: true
+        collaboration_mode:
+          allOf:
+          - $ref: '#/components/schemas/CollaborationModeEnum'
+          readOnly: true
+        commitment:
+          allOf:
+          - $ref: '#/components/schemas/CommitmentEnum'
+          readOnly: true
+        github_url:
+          type: string
+          format: uri
+          readOnly: true
+        linkedin_url:
+          type: string
+          format: uri
+          readOnly: true
+        website_url:
+          type: string
+          format: uri
+          readOnly: true
+        relationship:
+          allOf:
+          - $ref: '#/components/schemas/Relationship'
+          readOnly: true
+      required:
+      - academic_year
+      - bio
+      - collaboration_mode
+      - college_verified
+      - commitment
+      - github_url
+      - goals
+      - handle
+      - has_portfolio
+      - id
+      - interests
+      - linkedin_url
+      - match
+      - relationship
+      - reputation_score
+      - skills_offered
+      - skills_wanted
+      - user
+      - website_url
+    StudentSkill:
+      type: object
+      description: Needs StudentSkill.objects.with_trust().
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        skill:
+          allOf:
+          - $ref: '#/components/schemas/Skill'
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/SkillKindEnum'
+          readOnly: true
+        proficiency:
+          allOf:
+          - $ref: '#/components/schemas/ProficiencyEnum'
+          readOnly: true
+          description: |-
+            Current level when offered, target level when wanted.
+
+            * `1` - Beginner
+            * `2` - Intermediate
+            * `3` - Advanced
+            * `4` - Expert
+        description:
+          type: string
+          readOnly: true
+        evidence_url:
+          type: string
+          format: uri
+          readOnly: true
+        labels:
+          type: array
+          items:
+            $ref: '#/components/schemas/LabelsEnum'
+          readOnly: true
+        endorsement_count:
+          type: integer
+          readOnly: true
+        evidence_count:
+          type: integer
+          readOnly: true
+      required:
+      - description
+      - endorsement_count
+      - evidence_count
+      - evidence_url
+      - id
+      - kind
+      - labels
+      - proficiency
+      - skill
+    StudentSkillCreate:
+      type: object
+      properties:
+        skill_id:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/SkillKindEnum'
+        proficiency:
+          allOf:
+          - $ref: '#/components/schemas/ProficiencyEnum'
+          description: |-
+            Current level when offered, target level when wanted.
+
+            * `1` - Beginner
+            * `2` - Intermediate
+            * `3` - Advanced
+            * `4` - Expert
+          minimum: 0
+          maximum: 32767
+        description:
+          type: string
+          maxLength: 400
+        evidence_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 200
+          - type: string
+            maxLength: 0
+      required:
+      - kind
+      - proficiency
+      - skill_id
+    Suspicious:
+      type: object
+      properties:
+        kind:
+          type: string
+        text:
+          type: string
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminPerson'
+      required:
+      - kind
+      - text
+      - users
+    TargetTypeEnum:
+      enum:
+      - USER
+      - PROJECT
+      - MESSAGE
+      - REVIEW
+      type: string
+      description: |-
+        * `USER` - Profile
+        * `PROJECT` - Project
+        * `MESSAGE` - Message
+        * `REVIEW` - Feedback
+    TeachingEnum:
+      enum:
+      - ME
+      - THEM
+      - BOTH
+      type: string
+      description: |-
+        * `ME` - ME
+        * `THEM` - THEM
+        * `BOTH` - BOTH
+    Token:
+      type: object
+      properties:
+        token:
+          type: string
+          maxLength: 1000
+      required:
+      - token
+    TypeEnum:
+      enum:
+      - project
+      - opportunity
+      type: string
+      description: |-
+        * `project` - project
+        * `opportunity` - opportunity
+    UnreadCount:
+      type: object
+      properties:
+        unread_count:
+          type: integer
+      required:
+      - unread_count
+    UnreadMessages:
+      type: object
+      properties:
+        unread:
+          type: integer
+      required:
+      - unread
+    UserId:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+      required:
+      - user_id
+    Verification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        institution:
+          type: string
+          readOnly: true
+        note:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/VerificationStatusEnum'
+          readOnly: true
+        decision_note:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        reviewed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - created_at
+      - decision_note
+      - id
+      - institution
+      - note
+      - reviewed_at
+      - status
+    VerificationStatusEnum:
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      type: string
+      description: |-
+        * `PENDING` - Pending
+        * `APPROVED` - Approved
+        * `REJECTED` - Rejected
+    VerificationSubmit:
+      type: object
+      properties:
+        document:
+          type: string
+          format: uri
+        note:
+          type: string
+          default: ''
+          maxLength: 300
+      required:
+      - document
+    VisibilityEnum:
+      enum:
+      - PUBLIC
+      - STUDENTS
+      - PRIVATE
+      type: string
+      description: |-
+        * `PUBLIC` - Anyone with the link
+        * `STUDENTS` - Logged-in members
+        * `PRIVATE` - Only me
+    WeekdayEnum:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      type: integer
+      description: |-
+        * `0` - Monday
+        * `1` - Tuesday
+        * `2` - Wednesday
+        * `3` - Thursday
+        * `4` - Friday
+        * `5` - Saturday
+        * `6` - Sunday
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: sessionid

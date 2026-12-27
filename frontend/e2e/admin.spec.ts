@@ -1,0 +1,130 @@
+import { expect, test } from '@playwright/test'
+import { ADMIN } from './env'
+import { linkFor, logIn, signUp } from './helpers'
+
+const chitra = { name: 'Chitra Das', email: 'chitra@example.com', teaches: 'React', learns: 'Django' }
+const dev = { name: 'Dev Shah', email: 'dev@example.com', teaches: 'Django', learns: 'Docker' }
+const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
+
+test('an administrator reviews, moderates and manages the platform', async ({ browser, page }) => {
+  test.setTimeout(150_000)
+  const [c, d] = await Promise.all([signUp(browser, chitra), signUp(browser, dev)])
+  await logIn(page, ADMIN.email)
+  await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible()
+
+  await test.step('A student sends a document and becomes college verified', async () => {
+    await c.goto('/profile?tab=college')
+    await c.getByLabel('Document').setInputFiles({ name: 'id.png', mimeType: 'image/png', buffer: PIXEL })
+    await c.getByRole('button', { name: 'Send for review' }).click()
+    await expect(c.getByText('We are checking your document')).toBeVisible()
+
+    await page.getByRole('link', { name: /^Verification/ }).first().click()
+    const row = page.getByRole('listitem').filter({ hasText: chitra.name })
+    const file = await page.request.get((await row.getByRole('link', { name: 'Open document' }).getAttribute('href'))!)
+    expect(file.headers()['content-type']).toBe('image/png')
+    await row.getByRole('button', { name: 'Approve' }).click()
+    await expect(page.getByText('No document is waiting')).toBeVisible()
+    await c.reload()
+    await expect(c.getByText('Your college is verified')).toBeVisible()
+  })
+
+  await test.step('A report leads to a suspension that ends the session at once', async () => {
+    await c.goto('/discover?all=1')
+    await c.getByRole('article').filter({ hasText: dev.name }).getByRole('link', { name: 'View profile' }).click()
+    await c.getByRole('button', { name: 'Report' }).click()
+    await c.getByRole('dialog').getByLabel('What is wrong?').selectOption({ label: 'Harassment' })
+    await c.getByRole('button', { name: 'Send report' }).click()
+    await expect(c.getByRole('dialog')).toBeHidden()
+
+    await page.goto('/admin/reports')
+    await page.getByRole('button', { name: 'Suspend' }).click()
+    await expect(page.getByRole('button', { name: 'Suspend account' })).toBeDisabled()
+    await page.getByLabel(/^Reason/).fill('Repeated harassment.')
+    await page.getByRole('button', { name: 'Suspend account' }).click()
+    await expect(page.getByText('No open reports')).toBeVisible()
+    await expect(d.getByRole('heading', { name: 'Log in' })).toBeVisible()
+    await logIn(d, dev.email)
+    await expect(d.getByRole('alert')).toContainText(/suspended/i)
+  })
+
+  await test.step('The account is restored', async () => {
+    await page.goto('/admin/users?status=suspended')
+    await expect(page.getByText('Reason: Repeated harassment.')).toBeVisible()
+    await page.getByRole('button', { name: 'Restore' }).click()
+    await expect(page.getByText('Nobody fits these filters')).toBeVisible()
+    await d.goto('/dashboard')
+    await expect(d.getByRole('heading', { name: 'Hello, Dev' })).toBeVisible()
+  })
+
+  await test.step('A new skill and a published listing reach students', async () => {
+    await page.goto('/admin/directory?tab=skills')
+    await page.getByRole('button', { name: 'Add skill' }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabel('Name').fill('Beekeeping')
+    await dialog.getByLabel('Category').selectOption({ index: 1 })
+    await dialog.getByRole('button', { name: 'Save' }).click()
+    await expect(dialog).toBeHidden()
+
+    await page.goto('/admin/opportunities?tab=companies')
+    await page.getByRole('button', { name: 'Add company' }).click()
+    await dialog.getByLabel('Name').fill('Hive Works')
+    await dialog.getByRole('button', { name: 'Save' }).click()
+    await expect(page.getByText('Hive Works')).toBeVisible()
+    await page.getByRole('button', { name: 'Listings' }).click()
+    await page.getByRole('button', { name: 'Add listing' }).click()
+    await dialog.getByLabel('Company').selectOption({ label: 'Hive Works' })
+    await dialog.getByLabel('Title').fill('Hive sensor intern')
+    await dialog.getByLabel('Description').fill('Build a dashboard for hives.')
+    await dialog.getByLabel('Closes on').fill('2035-01-01')
+    await dialog.getByLabel('Skills it needs').fill('Beekeeping')
+    await dialog.getByRole('option', { name: 'Beekeeping' }).click()
+    await dialog.getByLabel('Application link').fill('https://example.com/apply')
+    await dialog.getByRole('switch', { name: 'Published' }).click()
+    await dialog.getByRole('button', { name: 'Save' }).click()
+    await expect(page.getByText('Hive sensor intern')).toBeVisible()
+    await c.goto('/opportunities')
+    await expect(c.getByRole('heading', { name: 'Hive sensor intern' })).toBeVisible()
+  })
+
+  await test.step('An announcement is shown, and every step is in the activity log', async () => {
+    await page.goto('/admin/settings')
+    await page.getByLabel(/^Text at the top/).fill('Maintenance on Sunday')
+    await page.getByRole('button', { name: 'Save' }).click()
+    await expect(page.getByText('Saved')).toBeVisible()
+    await c.reload()
+    await expect(c.getByText('Maintenance on Sunday')).toBeVisible()
+    await page.goto('/admin/activity')
+    for (const text of ['Settings updated', 'User suspended', 'User restored', 'Skill created']) await expect(page.getByText(text).first()).toBeVisible()
+  })
+
+  await test.step('Admin pages stay closed to students', async () => {
+    await c.goto('/admin/users')
+    await expect(c).toHaveURL(/dashboard/)
+    expect((await c.request.get('/api/v1/admin/users/')).status()).toBe(403)
+  })
+})
+
+test('a student resets a forgotten password, then deletes the account', async ({ browser }) => {
+  const page = await signUp(browser, { name: 'Esha Roy', email: 'esha@example.com', teaches: 'SQL', learns: 'React' })
+  await page.getByRole('button', { name: 'Log out' }).first().click()
+  await expect(page.getByRole('heading', { name: 'Log in' })).toBeVisible()
+  await page.goto('/forgot-password')
+  await page.getByLabel('Email').fill('esha@example.com')
+  await page.getByRole('button', { name: /send/i }).click()
+  await page.goto(await linkFor('esha@example.com', '/reset-password'))
+  await page.getByLabel(/password/i).first().fill('another-good-lamp-77')
+  await page.getByRole('button', { name: 'Change password' }).click()
+  await page.getByRole('link', { name: 'Log in' }).click()
+  await page.getByLabel('Email').fill('esha@example.com')
+  await page.getByLabel('Password').fill('another-good-lamp-77')
+  await page.getByRole('button', { name: 'Log in' }).click()
+  await page.getByRole('link', { name: 'Settings' }).first().click()
+  await page.getByRole('button', { name: 'Delete my account' }).click()
+  await page.getByLabel('Your password').fill('another-good-lamp-77')
+  await page.getByRole('button', { name: 'Delete for good' }).click()
+  await expect(page.getByRole('heading', { name: 'Log in' })).toBeVisible()
+  await page.getByLabel('Email').fill('esha@example.com')
+  await page.getByLabel('Password').fill('another-good-lamp-77')
+  await page.getByRole('button', { name: 'Log in' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+})

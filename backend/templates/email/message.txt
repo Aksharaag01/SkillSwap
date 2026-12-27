@@ -1,0 +1,8 @@
+{% autoescape off %}{{ subject }}
+
+{% for p in paragraphs %}{{ p }}
+
+{% endfor %}{% if url %}{{ link_label }}: {{ url }}
+
+{% endif %}SkillSwap. Learn Together. Build Together. Get Discovered.
+{% endautoescape %}

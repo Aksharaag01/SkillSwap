@@ -1,0 +1,82 @@
+{
+  "Python": [
+    ["What does `[x * 2 for x in range(3)]` return?", ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]", "[0, 2, 4, 6]"]],
+    ["Which of these types is immutable?", ["tuple", "list", "dict", "set"]],
+    ["What happens when a function uses `def f(items=[])` and appends to `items` on each call?", ["The same list is shared between calls", "A new list is created on each call", "Python raises a TypeError", "The list is cleared after each call"]],
+    ["What does `'abc'[::-1]` return?", ["'cba'", "'abc'", "'c'", "An IndexError"]],
+    ["Which statement closes a file even if an exception occurs?", ["with open(path) as f:", "f = open(path)", "import open", "del f"]],
+    ["What does `{'a': 1}.get('b', 0)` return?", ["0", "None", "KeyError", "1"]],
+    ["What makes a function a generator?", ["It contains a yield expression", "It returns a list", "It is decorated with @iter", "It is defined inside a class"]],
+    ["What is the difference between `is` and `==`?", ["`is` compares identity and `==` compares value", "`is` compares value and `==` compares identity", "They are always the same", "`is` works only on numbers"]]
+  ],
+  "JavaScript": [
+    ["What does `typeof null` return?", ["'object'", "'null'", "'undefined'", "'number'"]],
+    ["What does `[1, 2, 3].map(n => n * 2)` return?", ["[2, 4, 6]", "[1, 2, 3]", "12", "undefined"]],
+    ["Which comparison is true?", ["0 == '0'", "0 === '0'", "NaN === NaN", "null === undefined"]],
+    ["What does an `async` function always return?", ["A promise", "A callback", "An array", "undefined"]],
+    ["Which keyword declares a block-scoped variable that can be reassigned?", ["let", "const", "var", "static"]],
+    ["In `setTimeout(fn, 0)`, when does `fn` run?", ["After the current code finishes", "Immediately, before the next line", "Never", "In a separate thread"]],
+    ["What does `{ ...a, ...b }` do when both objects have the key `x`?", ["Uses the value from b", "Uses the value from a", "Throws an error", "Keeps both in an array"]],
+    ["What is a closure?", ["A function that keeps access to variables from where it was defined", "A function without parameters", "A way to end a loop", "An object with private keys only"]]
+  ],
+  "SQL": [
+    ["Which clause filters groups after aggregation?", ["HAVING", "WHERE", "ORDER BY", "LIMIT"]],
+    ["What does a LEFT JOIN return?", ["All rows from the left table, with matches from the right", "Only rows that match in both tables", "All rows from the right table", "Every combination of rows"]],
+    ["How do you test for a missing value?", ["column IS NULL", "column = NULL", "column == ''", "NULL(column)"]],
+    ["What does `COUNT(column)` count?", ["Rows where the column is not null", "All rows", "Distinct values", "Only null values"]],
+    ["What is the main purpose of an index?", ["To find rows faster", "To save disk space", "To encrypt data", "To remove duplicates"]],
+    ["What does a primary key guarantee?", ["Each value is unique and not null", "Values are in order", "Values are numbers", "The table has an index on every column"]],
+    ["What is the safest way to use user input in a query?", ["Pass it as a parameter", "Join it into the query text", "Convert it to upper case", "Put it in double quotes"]],
+    ["What does ROLLBACK do?", ["Undoes the changes of the current transaction", "Deletes the last table", "Restores a backup", "Repeats the last query"]]
+  ],
+  "Git": [
+    ["What does `git pull` do?", ["Fetches changes and integrates them into the current branch", "Uploads commits", "Deletes local changes", "Creates a new branch"]],
+    ["What does `git add` do?", ["Puts changes in the staging area", "Creates a commit", "Uploads files", "Creates a repository"]],
+    ["Which command creates a new commit that undoes an earlier one?", ["git revert", "git rm", "git stash", "git fetch"]],
+    ["What does `git stash` do?", ["Saves uncommitted changes and cleans the working directory", "Deletes a branch", "Merges two branches", "Compresses the repository"]],
+    ["When does a merge conflict happen?", ["Two branches changed the same lines differently", "Two people clone the same repository", "A commit message is empty", "A branch has no commits"]],
+    ["What does `.gitignore` do?", ["Tells Git which untracked files to leave out", "Deletes files from history", "Hides commits", "Blocks other users"]],
+    ["What does `git switch -c feature` do?", ["Creates a branch named feature and moves to it", "Copies a file named feature", "Deletes the branch feature", "Commits with the message feature"]],
+    ["Why is rewriting shared history risky?", ["Other people's copies no longer match", "It makes files larger", "Git does not allow it", "It removes the remote"]]
+  ],
+  "React": [
+    ["What does `useState` return?", ["The current value and a function to update it", "Only the current value", "A DOM element", "A promise"]],
+    ["Why does a list need a stable `key`?", ["So React can match items between renders", "To sort the list", "To add CSS", "To make items clickable"]],
+    ["When does an effect with an empty dependency array run?", ["After the component mounts", "Before every render", "On every state change", "Never"]],
+    ["How does data normally pass from a parent to a child?", ["Through props", "Through refs", "Through the URL", "Through CSS variables"]],
+    ["What is wrong with `items.push(x); setItems(items)`?", ["It changes the existing array, so React may not re-render", "push does not exist", "setItems accepts only numbers", "Nothing is wrong"]],
+    ["What is a controlled input?", ["An input whose value comes from state", "An input that is disabled", "An input inside a form", "An input with a label"]],
+    ["What does an effect's returned function do?", ["Cleans up before the next run or on unmount", "Renders the component", "Updates the state", "Catches errors"]],
+    ["Where can hooks be called?", ["At the top level of a component or another hook", "Inside any if statement", "Inside loops", "In any function"]]
+  ],
+  "HTML and CSS": [
+    ["Which element is best for the main navigation links?", ["nav", "div", "section", "header1"]],
+    ["What does the `alt` attribute on an image provide?", ["A text alternative", "A tooltip only", "The image size", "A second image"]],
+    ["With `box-sizing: border-box`, what does `width` include?", ["Content, padding and border", "Content only", "Content and margin", "Border only"]],
+    ["Which property controls spacing between flex items?", ["gap", "float", "clear", "z-index"]],
+    ["Which selector has the highest specificity?", ["#menu", ".menu", "nav", "*"]],
+    ["What does `rem` depend on?", ["The font size of the root element", "The width of the screen", "The parent's height", "The line height"]],
+    ["How do you connect a label to an input?", ["Match the label's for with the input's id", "Give both the same class", "Place them on one line", "Use the title attribute"]],
+    ["What does a media query do?", ["Applies styles when a condition such as width is met", "Loads a video", "Compresses images", "Requests data"]]
+  ],
+  "Java": [
+    ["Which keyword prevents a class from being extended?", ["final", "static", "private", "abstract"]],
+    ["How do you compare the text of two String objects?", ["a.equals(b)", "a == b", "a = b", "compare a, b"]],
+    ["What does the JVM run?", ["Bytecode", "Source code directly", "HTML", "Assembly written by the programmer"]],
+    ["Which collection does not allow duplicates?", ["HashSet", "ArrayList", "LinkedList", "Vector"]],
+    ["When does a `finally` block run?", ["Whether or not an exception was thrown", "Only after an exception", "Only without an exception", "Only when the program ends"]],
+    ["What is method overriding?", ["A subclass gives its own version of an inherited method", "Two methods in one class with different parameters", "Calling a method twice", "Deleting a method"]],
+    ["What does `static` mean on a method?", ["It belongs to the class, not to an instance", "It cannot change", "It runs only once", "It is private"]],
+    ["Which is a checked exception?", ["IOException", "NullPointerException", "ArithmeticException", "ArrayIndexOutOfBoundsException"]]
+  ],
+  "Machine Learning": [
+    ["What is overfitting?", ["The model fits the training data but does poorly on new data", "The model is too small to learn", "The data has too few columns", "Training takes too long"]],
+    ["Why keep a separate test set?", ["To estimate performance on unseen data", "To train faster", "To tune the model repeatedly", "To remove outliers"]],
+    ["Which task is classification?", ["Deciding if an email is spam", "Predicting a house price", "Grouping customers without labels", "Reducing the number of columns"]],
+    ["What does recall measure?", ["The share of actual positives that were found", "The share of predicted positives that were right", "The training speed", "The number of features"]],
+    ["What does a very high learning rate often cause?", ["Training that does not settle", "Slow but safe training", "Smaller data", "Perfect accuracy"]],
+    ["Which algorithm needs no labels?", ["K-means", "Logistic regression", "Decision tree classifier", "Linear regression"]],
+    ["Why can accuracy mislead when 99% of cases are negative?", ["Always predicting negative scores 99%", "Accuracy cannot be computed", "The model runs slower", "Accuracy is always below 50%"]],
+    ["What does cross-validation do?", ["Trains and tests on several different splits", "Combines two models", "Checks the code for errors", "Adds new data"]]
+  ]
+}

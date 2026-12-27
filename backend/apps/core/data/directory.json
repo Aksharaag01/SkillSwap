@@ -1,0 +1,49 @@
+{
+  "institutions": [
+    ["Indian Institute of Technology Bombay", "IIT Bombay", "Mumbai", "Maharashtra", ["iitb.ac.in"]],
+    ["Indian Institute of Technology Delhi", "IIT Delhi", "New Delhi", "Delhi", ["iitd.ac.in"]],
+    ["Indian Institute of Technology Madras", "IIT Madras", "Chennai", "Tamil Nadu", ["iitm.ac.in"]],
+    ["Indian Institute of Technology Kanpur", "IIT Kanpur", "Kanpur", "Uttar Pradesh", ["iitk.ac.in"]],
+    ["Indian Institute of Technology Kharagpur", "IIT Kharagpur", "Kharagpur", "West Bengal", ["iitkgp.ac.in"]],
+    ["Indian Institute of Technology Roorkee", "IIT Roorkee", "Roorkee", "Uttarakhand", ["iitr.ac.in"]],
+    ["National Institute of Technology Tiruchirappalli", "NIT Trichy", "Tiruchirappalli", "Tamil Nadu", ["nitt.edu"]],
+    ["National Institute of Technology Karnataka", "NITK Surathkal", "Mangaluru", "Karnataka", ["nitk.edu.in"]],
+    ["International Institute of Information Technology Hyderabad", "IIIT Hyderabad", "Hyderabad", "Telangana", ["iiit.ac.in"]],
+    ["Birla Institute of Technology and Science", "BITS Pilani", "Pilani", "Rajasthan", ["bits-pilani.ac.in"]],
+    ["Delhi Technological University", "DTU", "New Delhi", "Delhi", ["dtu.ac.in"]],
+    ["Netaji Subhas University of Technology", "NSUT", "New Delhi", "Delhi", ["nsut.ac.in"]],
+    ["Vellore Institute of Technology", "VIT", "Vellore", "Tamil Nadu", ["vit.ac.in", "vitstudent.ac.in"]],
+    ["SRM Institute of Science and Technology", "SRMIST", "Chennai", "Tamil Nadu", ["srmist.edu.in"]],
+    ["Thapar Institute of Engineering and Technology", "Thapar", "Patiala", "Punjab", ["thapar.edu"]],
+    ["COEP Technological University", "COEP Tech", "Pune", "Maharashtra", ["coeptech.ac.in"]],
+    ["Jadavpur University", "JU", "Kolkata", "West Bengal", []],
+    ["University of Delhi", "DU", "New Delhi", "Delhi", ["du.ac.in"]],
+    ["Christ University", "Christ", "Bengaluru", "Karnataka", ["christuniversity.in"]],
+    ["PSG College of Technology", "PSG Tech", "Coimbatore", "Tamil Nadu", ["psgtech.ac.in"]]
+  ],
+  "departments": [
+    "Aerospace Engineering", "Architecture", "Artificial Intelligence and Data Science", "Biotechnology",
+    "Business Administration", "Chemical Engineering", "Civil Engineering", "Commerce",
+    "Computer Applications", "Computer Science and Engineering", "Design", "Economics",
+    "Electrical Engineering", "Electronics and Communication Engineering", "English", "Information Technology",
+    "Law", "Mathematics", "Mechanical Engineering", "Media and Communication", "Physics", "Psychology"
+  ],
+  "interests": [
+    "Agritech", "Art and design", "Artificial intelligence", "Blockchain", "Climate", "Competitive programming",
+    "Cybersecurity", "Data science", "Edtech", "Entrepreneurship", "Fintech", "Gaming", "Healthcare",
+    "Hackathons", "Music", "Open source", "Photography", "Public speaking", "Research", "Robotics",
+    "Social impact", "Web development", "Writing"
+  ],
+  "skills": {
+    "Programming": ["C", "C++", "Data Structures and Algorithms", "Go", "Java", "Kotlin", "PHP", "Python", "R", "Rust"],
+    "Web development": ["Django", "Express", "HTML and CSS", "JavaScript", "Next.js", "Node.js", "React", "REST APIs", "Tailwind CSS", "TypeScript"],
+    "Mobile development": ["Android", "Flutter", "iOS", "React Native", "Swift"],
+    "Data and AI": ["Computer Vision", "Data Analysis", "Data Visualisation", "Deep Learning", "Excel", "Machine Learning", "Natural Language Processing", "Pandas", "Power BI", "SQL", "Statistics"],
+    "Cloud and tools": ["AWS", "Docker", "Git", "Google Cloud", "Kubernetes", "Linux", "MongoDB", "PostgreSQL"],
+    "Design": ["3D Modelling", "Branding", "Figma", "Graphic Design", "Motion Graphics", "UI Design", "UX Research", "Video Editing"],
+    "Hardware": ["Arduino", "AutoCAD", "Embedded Systems", "Internet of Things", "MATLAB", "PCB Design", "Robotics", "SolidWorks", "VLSI Design"],
+    "Business": ["Content Writing", "Digital Marketing", "Finance", "Market Research", "Pitching", "Product Management", "Project Management", "Search Engine Optimisation"],
+    "Communication": ["Creative Writing", "English Speaking", "French", "German", "Interview Preparation", "Japanese", "Public Speaking"],
+    "Security": ["Cryptography", "Ethical Hacking", "Network Security", "Web Security"]
+  }
+}
